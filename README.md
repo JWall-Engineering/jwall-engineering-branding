@@ -134,7 +134,9 @@ asset on GitHub's light and dark themes before opening the pull request.
 ## License
 
 Everything here, the artwork included, is MIT licensed; see
-[LICENSE](LICENSE). The font keeps its own SIL Open Font License.
+[LICENSE](LICENSE). The font keeps its own SIL Open Font License. The MIT
+license covers the copyright, not the name: the JWall Engineering name, the
+wordmark and the JW monogram identify JWall Engineering LLC.
 
 Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md); the rules for
 coding agents are in [AGENTS.md](AGENTS.md).
