@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/JWall-Engineering/jwall-engineering-branding/compare/v0.1.0...v0.2.0) (2026-12-01)
+
+
+### Features
+
+* **assets:** add the jwall engineering llc copyright line to the readme banner ([#5](https://github.com/JWall-Engineering/jwall-engineering-branding/issues/5)) ([ed7c646](https://github.com/JWall-Engineering/jwall-engineering-branding/commit/ed7c6462f4c3a12668aa0d676e41484dfed5075f))
+
 ## 0.1.0 (2026-11-24)
 
 
