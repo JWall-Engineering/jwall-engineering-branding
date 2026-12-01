@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/JWall-Engineering/jwall-engineering-branding/compare/v0.2.0...v0.3.0) (2026-12-01)
+
+
+### Features
+
+* **assets:** redraw the brand as the v0 mosaic identity ([#7](https://github.com/JWall-Engineering/jwall-engineering-branding/issues/7)) ([264888c](https://github.com/JWall-Engineering/jwall-engineering-branding/commit/264888cd06ab4fdd4501cdddc924697ff89cc1ce))
+
 ## [0.2.0](https://github.com/JWall-Engineering/jwall-engineering-branding/compare/v0.1.0...v0.2.0) (2026-12-01)
 
 
