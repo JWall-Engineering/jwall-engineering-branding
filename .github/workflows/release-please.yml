@@ -17,6 +17,9 @@ jobs:
   release-please:
     name: release-please
     runs-on: ubuntu-latest
+    # The release App's keys are secrets of the `release` environment, which
+    # deploys from main only, so no branch or pull request workflow reads them.
+    environment: release
     permissions:
       contents: write
       pull-requests: write
@@ -26,7 +29,8 @@ jobs:
     steps:
       # A GitHub App token, not GITHUB_TOKEN, so that release pull requests are
       # authored by jwall-engineering-releases[bot], the organization's own
-      # app, and CI runs on them. The secrets are organization secrets.
+      # app, and CI runs on them. The secrets are the `release` environment's
+      # (scripts/apply-repo-settings.sh defines it).
       - uses: actions/create-github-app-token@v3
         id: app-token
         with:
