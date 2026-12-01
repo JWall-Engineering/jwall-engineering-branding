@@ -1,0 +1,25 @@
+# The email signatures in email/, as data. scripts/render.py writes them from
+# this file and the palette in brand.toml. See email/README.md for setting them
+# up in Zoho Mail.
+
+name = "Jimmy Wallace"
+title = "Founder & Software Engineer"
+email = "jimmy@jw.engineering"
+location = "Denver, Colorado"
+
+[links]
+# Shown on the last line of the full signature, in this order. Leave one empty
+# to leave it out.
+website = "https://jwall.engineering"
+github = "https://github.com/JWall-Engineering"
+# Not set yet: add the profile's URL to show it.
+linkedin = ""
+
+[icon]
+# Email clients cannot see local files, so the icon must be at a public HTTPS
+# URL. This is the published signature icon on main; change it here if the
+# image is hosted somewhere else, such as the site.
+url = "https://raw.githubusercontent.com/JWall-Engineering/jwall-engineering-branding/main/assets/email/jwall-engineering-signature-icon.png"
+# The size it is shown at, in CSS pixels. The file is twice this, for sharp
+# rendering on high-density screens.
+size = 64

@@ -28,9 +28,12 @@ the full standard is the
 - **Never move, rename or remove a file in `assets/`.** Every JWall
   Engineering README, the organization profile and the site link to these
   paths on `main`. Redraw an asset at its path instead.
-- **Never edit an asset by hand.** Change `source/brand.toml` or
+- **Never edit an asset or a signature by hand.** Everything in `assets/`
+  and `email/` (except `email/README.md`) is generated. Change
+  `source/brand.toml`, `source/signature.toml`, `source/email/` or
   `scripts/render.py`, run `uv run scripts/render.py`, and commit what it
-  writes.
+  writes. Never modify `source/jwall-engineering-logo-original.png`, the
+  approved logo.
 - **Run the checks before opening a pull request:**
 
   ```sh

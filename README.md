@@ -6,46 +6,85 @@
 [![CI](https://github.com/JWall-Engineering/jwall-engineering-branding/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/JWall-Engineering/jwall-engineering-branding/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/JWall-Engineering/jwall-engineering-branding/blob/main/LICENSE)
 
-The JWall Engineering brand in one place: the wordmark and the JW monogram,
-the logo, the avatar for the organization and its GitHub Apps, the banner
-every JWall Engineering README opens with, the social preview, the favicons
-for [jwall.engineering](https://jwall.engineering), and the standard for
-README headers. It is part of [JWall Engineering](https://jwall.engineering).
-Other repositories and the site link to the files here instead of copying
-them, so a change to the brand reaches every one of them without a pull
-request.
+The JWall Engineering LLC brand in one place: the mosaic mark and the
+horizontal logo, the avatar for the organization and its GitHub Apps, the
+banner every JWall Engineering README opens with, the social preview, the
+favicons for [jwall.engineering](https://jwall.engineering), the email
+signatures, and the standard for README headers. It is part of
+[JWall Engineering](https://jwall.engineering). Other repositories and the
+site link to the files here instead of copying them, so a change to the brand
+reaches every one of them without a pull request.
+
+## Brand V0
+
+This is an interim identity, built to be easy to replace. Its one source is
+the approved logo, kept unchanged at
+[`source/jwall-engineering-logo-original.png`](source/jwall-engineering-logo-original.png).
+Everything in `assets/` is redrawn from it as data: the colors are sampled
+from its tiles, the type is the typeface it is set in, and the layout is
+measured from it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo/jwall-engineering-logo-horizontal-dark.svg">
+  <img src="assets/logo/jwall-engineering-logo-horizontal.svg" alt="JWall Engineering LLC horizontal logo" width="480">
+</picture>
+
+**The mark** is a square halved again and again: a Charcoal frame, then a
+half in Blue, a quarter in Brick, an eighth in Ochre and two sixteenths in
+Cream and Gray, each cut turning a quarter turn from the last. It stands for
+the company wherever a square is wanted: avatars, favicons, app icons and the
+email signature.
+
+<img src="assets/logo/jwall-engineering-logo.svg" alt="The JWall Engineering mark" width="96"> <img src="assets/favicon/jwall-engineering-favicon-32.png" alt="The mark at 32 pixels" width="32"> <img src="assets/favicon/jwall-engineering-favicon-16.png" alt="The mark at 16 pixels" width="16">
 
 ## Assets
 
 Every path below is **published**: other repositories and the site link to
 it on `main`, so it is never moved, renamed or removed. What is drawn at a
-path can change freely.
+path can change freely. The raw URL of any asset is
+`https://raw.githubusercontent.com/JWall-Engineering/jwall-engineering-branding/main/<path>`.
+
+Use the SVG where the place supports it and the PNG where it does not. The
+SVGs are true vectors: the letters are the font's outlines, so they need no
+font installed.
 
 | Asset | Path | Size | Used for |
 |---|---|---|---|
-| Logo | [`assets/logo/jwall-engineering-logo.png`](assets/logo/jwall-engineering-logo.png) | 1024 × 1024, transparent | Anywhere that supplies its own background, light or dark |
-| Avatar | [`assets/avatar/jwall-engineering-avatar.png`](assets/avatar/jwall-engineering-avatar.png) | 1024 × 1024, Green background | The `JWall-Engineering` organization picture, and the logo of each of its GitHub Apps: JWall Engineering Releases, Comments, Upgrades and Deployments |
-| README banner | [`assets/banner/jwall-engineering-readme-banner.png`](assets/banner/jwall-engineering-readme-banner.png) | 1280 × 320 | The first line of every JWall Engineering README, and the organization profile. Carries the line "© 2026 JWall Engineering LLC" |
+| Mark | [`assets/logo/jwall-engineering-logo.svg`](assets/logo/jwall-engineering-logo.svg), [`.png`](assets/logo/jwall-engineering-logo.png) | 1024 × 1024, edge to edge | The standalone icon: app icons, documentation sites, social profiles, internal tools |
+| Horizontal logo | [`assets/logo/jwall-engineering-logo-horizontal.svg`](assets/logo/jwall-engineering-logo-horizontal.svg), [`.png`](assets/logo/jwall-engineering-logo-horizontal.png) | 1441 × 400, transparent | The full logo on light backgrounds: Charcoal letters |
+| Horizontal logo, dark | [`assets/logo/jwall-engineering-logo-horizontal-dark.svg`](assets/logo/jwall-engineering-logo-horizontal-dark.svg), [`.png`](assets/logo/jwall-engineering-logo-horizontal-dark.png) | 1441 × 400, transparent | The full logo on dark backgrounds: Cream letters |
+| Avatar | [`assets/avatar/jwall-engineering-avatar.png`](assets/avatar/jwall-engineering-avatar.png) | 1024 × 1024, Paper background | The `JWall-Engineering` organization picture, and the logo of each of its GitHub Apps: JWall Engineering Releases, Comments, Upgrades and Deployments |
+| README banner | [`assets/banner/jwall-engineering-readme-banner.png`](assets/banner/jwall-engineering-readme-banner.png), [`.svg`](assets/banner/jwall-engineering-readme-banner.svg) | 1280 × 320 | The first line of every JWall Engineering README, and the organization profile. Carries the line "© 2026 JWall Engineering LLC" |
 | Social preview | [`assets/social/jwall-engineering-social-preview.png`](assets/social/jwall-engineering-social-preview.png) | 1280 × 640, opaque | Each repository's social preview image (Settings → General → Social preview) |
-| Favicon | [`assets/favicon/jwall-engineering-favicon-32.png`](assets/favicon/jwall-engineering-favicon-32.png) | 32 × 32 | The site's browser tab icon |
-| Favicon | [`assets/favicon/jwall-engineering-favicon-64.png`](assets/favicon/jwall-engineering-favicon-64.png) | 64 × 64 | The same icon for high-density screens |
-| Favicon | [`assets/favicon/jwall-engineering-favicon-180.png`](assets/favicon/jwall-engineering-favicon-180.png) | 180 × 180 | The Apple touch icon, for home screens and bookmarks |
+| Favicon | [`assets/favicon/jwall-engineering-favicon.ico`](assets/favicon/jwall-engineering-favicon.ico) | 16, 32 and 48 | The site's browser tab icon, for browsers and tools that ask for `favicon.ico` |
+| Favicon | [`assets/favicon/jwall-engineering-favicon-16.png`](assets/favicon/jwall-engineering-favicon-16.png), [`-32`](assets/favicon/jwall-engineering-favicon-32.png), [`-64`](assets/favicon/jwall-engineering-favicon-64.png) | 16, 32 and 64 square | The same icon as PNGs, for standard and high-density screens |
+| Apple touch icon | [`assets/favicon/jwall-engineering-favicon-180.png`](assets/favicon/jwall-engineering-favicon-180.png) | 180 × 180, Paper background | Home screens and bookmarks |
+| Signature icon | [`assets/email/jwall-engineering-signature-icon.png`](assets/email/jwall-engineering-signature-icon.png) | 128 × 128, shown at 64 | The mark in the email signature; see [email/](email/README.md) |
+| Palette | [`assets/palette/jwall-engineering-palette.json`](assets/palette/jwall-engineering-palette.json) | | The colors below as JSON, for the site and any tool that needs them |
 
-The raw URL of any asset is
-`https://raw.githubusercontent.com/JWall-Engineering/jwall-engineering-branding/main/<path>`.
+The favicons up to 64 pixels are drawn on the pixel grid: the frame and
+gutters are at least one pixel and every edge falls on a whole pixel, so the
+mark stays crisp at 16 and 32. The Apple touch icon leaves a margin for the
+corners iOS rounds off.
 
-The avatar keeps the monogram well inside the circle GitHub crops avatars
-to: `scripts/render.py` refuses to draw it if the monogram's corners reach
-past 80% of the circle's radius. When a GitHub App asks for a badge
-background color, use Green, `#367456`.
+The avatar keeps the mark well inside the circle GitHub crops avatars to:
+`scripts/render.py` refuses to draw it if the mark's corners reach past 80%
+of the circle's radius. When a GitHub App asks for a badge background color,
+use Paper, `#FFFFFF`. GitHub keeps its own copy of an avatar, an App logo
+and a social preview, so after a redraw upload each again; everything else
+here is linked and updates by itself.
 
 To use the favicons on the site, link them from its `<head>`:
 
 ```html
+<link rel="icon" href="https://raw.githubusercontent.com/JWall-Engineering/jwall-engineering-branding/main/assets/favicon/jwall-engineering-favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="https://raw.githubusercontent.com/JWall-Engineering/jwall-engineering-branding/main/assets/favicon/jwall-engineering-favicon-32.png">
 <link rel="icon" type="image/png" sizes="64x64" href="https://raw.githubusercontent.com/JWall-Engineering/jwall-engineering-branding/main/assets/favicon/jwall-engineering-favicon-64.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://raw.githubusercontent.com/JWall-Engineering/jwall-engineering-branding/main/assets/favicon/jwall-engineering-favicon-180.png">
 ```
+
+The site should serve its own copy of `favicon.ico` at its root too, where
+browsers look without being told.
 
 ## README headers
 
@@ -85,58 +124,96 @@ registries, mirrors) shows the header the same way.
 
 ## Palette and type
 
+Every color is sampled from the approved logo.
+
 | Name | Hex | Use |
 |---|---|---|
-| Green | `#367456` | The ground of the avatar, the favicons, the banner and the social preview, and the color of the logo |
-| Chalk | `#F4F2EA` | The letters on Green: the wordmark and the monogram |
-| Brass | `#E9D18B` | The site's address under the wordmark on the social preview, and the copyright line under it on the README banner |
+| Charcoal | `#131615` | The mark's frame and gutters, and the letters on light backgrounds |
+| Blue | `#314D5B` | The mark's largest tile; links and the company name in the email signature |
+| Brick | `#AA4C41` | The mark's second tile |
+| Ochre | `#D7A05C` | The mark's third tile |
+| Cream | `#F1E6D8` | The mark's fourth tile, and the letters on dark backgrounds |
+| Gray | `#8B8E8F` | The mark's last tile; secondary text such as the site under the social preview |
+| Paper | `#FFFFFF` | The ground of the banner, the social preview, the avatar and the Apple touch icon |
 
-Green is dark enough for Chalk letters (4.9:1) and light enough to stand
-apart from GitHub's dark theme (3.4:1) as well as from white (5.5:1), so the
-transparent logo reads on both themes. It also stays clear of the warm paper
-of Jaws, the teal of Pi and the blue of Braveheart.
+The brand is flat color: no gradients, shadows or effects. Charcoal on Paper
+is 18:1 and Blue on Paper 9:1, both fine for any text. Gray on Paper is only
+3.3:1, so it is for large or secondary text, never for anything that must be
+read small.
 
-The mark is typographic, set in one family,
-[Archivo](https://fonts.google.com/specimen/Archivo) by Omnibus-Type, whose
-width and weight axes give it two settings:
+**Light and dark backgrounds.** On light backgrounds use the horizontal logo
+as is. On dark ones use the dark variant, whose letters are Cream (15:1 on
+GitHub's dark theme). The mark is the same in both: its Charcoal frame melts
+into a dark page, which leaves the tiles reading as the mosaic. The README
+banner is one opaque Paper card, so it reads on both of GitHub's themes
+without needing a variant: on the light theme it is the page, on the dark
+theme a white card.
 
-- **The wordmark** is one line: **JWall** fully expanded and extra bold
-  (width 125, weight 800), broad, low and solid like a wall, then
-  **Engineering** at normal width and regular weight (width 100, weight 400).
-  The site's address is set like Engineering.
-- **The monogram**, JW, is the wordmark's first two letters, set exactly as
-  they are there. The J sits 0.10 em closer to the W than the font spaces
-  them, so the J's stem and the W's first stroke fuse at the top and the
-  initials read as one piece. It stands in for the wordmark wherever the
-  space is square: the logo, the avatar and the favicons.
+**Type** is [Montserrat](https://fonts.google.com/specimen/Montserrat), the
+typeface of the approved logo, in two settings measured from it:
 
-The variable font is `fonts/Archivo-Variable.ttf`, from Google Fonts, under
-the SIL Open Font License in `fonts/Archivo-OFL.txt`.
+- **JWall**: weight 750, tracking −0.025 em.
+- **Engineering LLC**: weight 540, tracking −0.012 em, about Medium. The site
+  and copyright lines are set the same way.
+
+Elsewhere, such as the site or documents, use Montserrat at Regular for text
+and Bold for headings. Where Montserrat cannot be loaded, as in email, use
+Arial or Helvetica.
+
+The variable font is `fonts/Montserrat-Variable.ttf`, from Google Fonts, under
+the SIL Open Font License in `fonts/Montserrat-OFL.txt`.
+
+## Email signatures
+
+A full signature for new messages and a compact, text-only one for replies,
+both in HTML for Zoho Mail, are in [`email/`](email/README.md) with a local
+preview and setup steps.
 
 ## Changing the brand
 
-Every asset is drawn by [`scripts/render.py`](scripts/render.py) from
-[`source/brand.toml`](source/brand.toml), which holds the names, the type
-settings and the palette, and the font in `fonts/`. To change one, edit the
-definition or the script and render again:
+Every file in `assets/` and `email/` is drawn by
+[`scripts/render.py`](scripts/render.py) from three sources:
+[`source/brand.toml`](source/brand.toml), which holds the name, the type
+settings, the mark's geometry, the logo's layout and the palette;
+[`source/signature.toml`](source/signature.toml), which holds the signature's
+details; and the font in `fonts/`. Each image is drawn once as SVG, and its
+PNG is rasterized from that SVG, so the two never drift. Never edit an output
+by hand; change a source and render again:
 
 ```sh
-uv run scripts/render.py           # writes every asset
+uv run scripts/render.py           # writes every asset and signature
 scripts/check.sh                   # the same checks as CI
 ```
 
 CI fails when a published path is missing or has the wrong size, and when a
-committed asset no longer matches what the script draws. A redrawn asset is
-a `feat`; moving or removing a published path is a breaking change (`feat!`)
+committed file no longer matches what the script draws. A redrawn asset is a
+`feat`; moving or removing a published path is a breaking change (`feat!`)
 and needs every repository that links to it updated first. Look at a redrawn
 asset on GitHub's light and dark themes before opening the pull request.
+
+**Replacing the brand.** When a designer delivers the next identity, keep
+every published path and redraw what is at it:
+
+1. Put the new approved artwork in `source/`, replacing the original.
+2. Change the palette, font and type settings in `source/brand.toml`, and the
+   font in `fonts/`.
+3. If the new mark is not a halved square, replace `mosaic()` in
+   `scripts/render.py`; if the logo's layout changes, replace `lockup()` and
+   the `[lockup]` values. Every asset is drawn through those two functions.
+   Should the designer hand over finished files instead, have `render.py`
+   copy them to the published paths.
+4. Render, check, and upload the avatar, the App logos and the social
+   previews to GitHub again, and paste the signatures into Zoho again.
+
+The banner, logos, favicons and signature icon update everywhere they are
+linked as soon as the change is on `main`.
 
 ## License
 
 Everything here, the artwork included, is MIT licensed; see
 [LICENSE](LICENSE). The font keeps its own SIL Open Font License. The MIT
 license covers the copyright, not the name: the JWall Engineering name, the
-wordmark and the JW monogram identify JWall Engineering LLC.
+logo and the mosaic mark identify JWall Engineering LLC.
 
 Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md); the rules for
 coding agents are in [AGENTS.md](AGENTS.md).

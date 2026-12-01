@@ -1,9 +1,9 @@
 # Contributing
 
-`jwall-engineering-branding` holds the JWall Engineering brand: the wordmark
-and the JW monogram, the logo, the avatar, the README banner, the social
-preview, the favicons for [jwall.engineering](https://jwall.engineering), and
-the standard every JWall Engineering repository's README header follows.
+`jwall-engineering-branding` holds the JWall Engineering brand: the mosaic
+mark and the horizontal logo, the avatar, the README banner, the social
+preview, the favicons for [jwall.engineering](https://jwall.engineering), the
+email signatures, and the standard every JWall Engineering repository's README header follows.
 Other repositories and the site link to its files on `main`, so it has no
 build step and deploys nothing. Coding agents should read
 [AGENTS.md](AGENTS.md).
@@ -31,10 +31,12 @@ scripts/check.sh
 
 ## Assets
 
-Every asset in `assets/` is drawn by `scripts/render.py` from the brand
-definition in `source/brand.toml` and the font in `fonts/`; never edit an
-asset by hand. After changing either, run `uv run scripts/render.py` and
-commit what it writes.
+Every file in `assets/` and `email/` is drawn by `scripts/render.py` from
+`source/brand.toml`, `source/signature.toml`, the signature templates in
+`source/email/` and the font in `fonts/`; never edit one by hand. After
+changing a source, run `uv run scripts/render.py` and commit what it writes.
+The approved logo every value is measured from,
+`source/jwall-engineering-logo-original.png`, is kept exactly as delivered.
 
 The paths in `assets/` are **published**: every JWall Engineering README,
 the organization profile and the site link to them on `main`. Never move,
@@ -63,7 +65,7 @@ Every commit names exactly one of this repository's scopes. They are `SCOPES` in
 
 | Scope | Covers |
 | --- | --- |
-| `assets` | The logo, avatar, banner, social preview and favicons, their source, the font and `scripts/render.py` |
+| `assets` | The logos, avatar, banner, social preview, favicons, palette and email signatures, their sources, the font and `scripts/render.py` |
 | `checks` | `scripts/check-assets.py`, `scripts/check.sh` and the assets job |
 | `repo` | README, CONTRIBUTING, AGENTS, commitlint, the PR and issue templates, and repository tooling |
 | `deps` | Dependency updates, mostly Dependabot's |
