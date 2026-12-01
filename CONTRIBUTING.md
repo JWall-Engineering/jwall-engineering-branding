@@ -109,9 +109,10 @@ Releases are managed by [Release Please](https://github.com/googleapis/release-p
 - On every push to `main`, the `release-please` workflow opens or updates a
   release pull request authored by `jwall-engineering-releases[bot]`: the
   **JWall Engineering Releases** GitHub App, owned by the `JWall-Engineering`
-  organization (Contents and Pull requests, read and write). The organization
-  secrets `RELEASE_BOT_CLIENT_ID` and `RELEASE_BOT_PRIVATE_KEY` are its
-  credentials. CI runs on it like any other pull request.
+  organization (Contents and Pull requests, read and write). Its credentials,
+  `RELEASE_BOT_CLIENT_ID` and `RELEASE_BOT_PRIVATE_KEY`, are secrets of the
+  repository's `release` environment, which deploys from `main` only. CI runs
+  on it like any other pull request.
 - **Merging the Release Please pull request is the deliberate, human-reviewed
   act that releases a version.** Nobody creates tags by hand.
 
