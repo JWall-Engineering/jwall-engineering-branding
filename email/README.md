@@ -71,7 +71,7 @@ Zoho's labels move between releases; these are the steps as of late 2026.
 3. **Create the compact signature** the same way from
    `signature-compact.html`, named *JWall Engineering, compact*.
 4. **Use the full one for new messages.** In the signature settings,
-   associate *JWall Engineering, full* with `jimmy@jw.engineering` for
+   associate *JWall Engineering, full* with `jimmy@jwall.engineering` for
    **New mail**.
 5. **Use the compact one for replies.** Associate *JWall Engineering,
    compact* with the same address for **Reply / Forward**, and place it above
