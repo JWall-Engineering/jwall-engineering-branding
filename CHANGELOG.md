@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/JWall-Engineering/jwall-engineering-branding/compare/v0.3.0...v0.4.0) (2026-12-01)
+
+
+### Features
+
+* **assets:** add the linkedin profile to the email signature ([#9](https://github.com/JWall-Engineering/jwall-engineering-branding/issues/9)) ([279845b](https://github.com/JWall-Engineering/jwall-engineering-branding/commit/279845b8c1826598e3ada585eaf958273068e194))
+
 ## [0.3.0](https://github.com/JWall-Engineering/jwall-engineering-branding/compare/v0.2.0...v0.3.0) (2026-12-01)
 
 
