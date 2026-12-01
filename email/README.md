@@ -84,8 +84,8 @@ Zoho's labels move between releases; these are the steps as of late 2026.
 
 ## When something changes
 
-- New details, such as a LinkedIn URL: set them in
-  `source/signature.toml` (`[links] linkedin`), render, and paste both
+- New details, such as a new title or another link: set them in
+  `source/signature.toml`, render, and paste both
   signatures into Zoho again. Zoho keeps a copy; it does not follow this
   file.
 - A new brand: the colors and the mark follow `source/brand.toml` on the

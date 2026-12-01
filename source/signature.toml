@@ -12,8 +12,7 @@ location = "Denver, Colorado"
 # to leave it out.
 website = "https://jwall.engineering"
 github = "https://github.com/JWall-Engineering"
-# Not set yet: add the profile's URL to show it.
-linkedin = ""
+linkedin = "https://www.linkedin.com/in/jimmywallace145"
 
 [icon]
 # Email clients cannot see local files, so the icon must be at a public HTTPS
