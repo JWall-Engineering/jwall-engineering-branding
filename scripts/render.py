@@ -178,12 +178,16 @@ def favicon(size: int) -> Image.Image:
 
 
 def banner(width: int = 1280, height: int = 320, margin: int = 112) -> Image.Image:
-    """The README banner: the wordmark in Chalk across a Green band with rounded corners."""
+    """The README banner: the wordmark in Chalk across a Green band with rounded corners,
+    and the copyright line in Brass under it, centered.
+    """
     s = SCALE
     canvas = Image.new("RGBA", (width * s, height * s), CLEAR)
     ImageDraw.Draw(canvas).rounded_rectangle((0, 0, width * s - 1, height * s - 1), radius=24 * s, fill=GREEN)
     ink, cap_top, baseline = wordmark((width - 2 * margin) * s, CHALK)
-    paste_on_capitals(canvas, ink, cap_top, baseline, (width * s - ink.width) / 2, height * s / 2)
+    paste_on_capitals(canvas, ink, cap_top, baseline, (width * s - ink.width) / 2, height * s * 0.44)
+    line, _, line_baseline = typeset([(NAME["copyright"], TYPE["light"])], 24 * s, BRASS)
+    canvas.alpha_composite(line, (round((width * s - line.width) / 2), round((height - 40) * s - line_baseline)))
     return canvas.resize((width, height), Image.Resampling.LANCZOS)
 
 

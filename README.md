@@ -25,7 +25,7 @@ path can change freely.
 |---|---|---|---|
 | Logo | [`assets/logo/jwall-engineering-logo.png`](assets/logo/jwall-engineering-logo.png) | 1024 × 1024, transparent | Anywhere that supplies its own background, light or dark |
 | Avatar | [`assets/avatar/jwall-engineering-avatar.png`](assets/avatar/jwall-engineering-avatar.png) | 1024 × 1024, Green background | The `JWall-Engineering` organization picture, and the logo of each of its GitHub Apps: JWall Engineering Releases, Comments, Upgrades and Deployments |
-| README banner | [`assets/banner/jwall-engineering-readme-banner.png`](assets/banner/jwall-engineering-readme-banner.png) | 1280 × 320 | The first line of every JWall Engineering README, and the organization profile |
+| README banner | [`assets/banner/jwall-engineering-readme-banner.png`](assets/banner/jwall-engineering-readme-banner.png) | 1280 × 320 | The first line of every JWall Engineering README, and the organization profile. Carries the line "© 2026 JWall Engineering LLC" |
 | Social preview | [`assets/social/jwall-engineering-social-preview.png`](assets/social/jwall-engineering-social-preview.png) | 1280 × 640, opaque | Each repository's social preview image (Settings → General → Social preview) |
 | Favicon | [`assets/favicon/jwall-engineering-favicon-32.png`](assets/favicon/jwall-engineering-favicon-32.png) | 32 × 32 | The site's browser tab icon |
 | Favicon | [`assets/favicon/jwall-engineering-favicon-64.png`](assets/favicon/jwall-engineering-favicon-64.png) | 64 × 64 | The same icon for high-density screens |
@@ -89,7 +89,7 @@ registries, mirrors) shows the header the same way.
 |---|---|---|
 | Green | `#367456` | The ground of the avatar, the favicons, the banner and the social preview, and the color of the logo |
 | Chalk | `#F4F2EA` | The letters on Green: the wordmark and the monogram |
-| Brass | `#E9D18B` | The site's address under the wordmark on the social preview |
+| Brass | `#E9D18B` | The site's address under the wordmark on the social preview, and the copyright line under it on the README banner |
 
 Green is dark enough for Chalk letters (4.9:1) and light enough to stand
 apart from GitHub's dark theme (3.4:1) as well as from white (5.5:1), so the

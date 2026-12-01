@@ -12,6 +12,8 @@ second = "Engineering"
 monogram = "JW"
 # The site, set under the wordmark on the social preview.
 site = "jwall.engineering"
+# The copyright line, set under the wordmark on the README banner.
+copyright = "© 2026 JWall Engineering LLC"
 
 [type]
 font = "fonts/Archivo-Variable.ttf"
@@ -35,5 +37,6 @@ space = 0.85
 green = "#367456"
 # The letters on Green.
 chalk = "#F4F2EA"
-# The site under the wordmark on the social preview.
+# The site under the wordmark on the social preview, and the copyright line
+# under it on the README banner.
 brass = "#E9D18B"
