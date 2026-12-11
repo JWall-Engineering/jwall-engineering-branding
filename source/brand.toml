@@ -1,9 +1,10 @@
 # The JWall Engineering mark, as data: what it says, how it is set, its
 # geometry and its colors. scripts/render.py draws every published asset from
-# this file and the font it names. The approved artwork every value here was
-# measured from is source/jwall-engineering-logo-original.png. The README's
-# "Palette and type" section describes the same values; change the two
-# together.
+# this file and the font it names. The type settings and the layout were
+# measured from the first approved logo,
+# source/jwall-engineering-logo-original.png; the mark and the colors replace
+# the ones drawn there. The README's "Palette and type" section describes the
+# same values; change the two together.
 
 [name]
 # The name, in two lines to the right of the mark: "JWall" heavy and large,
@@ -29,32 +30,39 @@ first = { weight = 750, tracking = -0.025 }
 second = { weight = 540, tracking = -0.012 }
 
 [mark]
-# The mark is a charcoal square halved again and again. A frame and gutters of
-# charcoal surround each part; each cut halves what is left, alternating
-# between vertical and horizontal; the first half takes the next color and the
-# last part takes the last: 1/2, 1/4, 1/8, 1/16 and 1/16.
-# The frame and gutters, as a share of the mark's side.
-frame = 0.042
-gutter = 0.042
-tiles = ["blue", "brick", "ochre", "cream", "gray"]
+# The mark is the sum 1 + 1/2 + 1/4 + 1/8 + ... = 2. A square with an area of 2
+# is cut along its diagonal: one half is 1. The triangle that is left is halved
+# again and again, which leaves 1/2, 1/4, 1/8 and so on, every piece the same
+# right triangle turning in on itself. The colors run edge to edge, with no
+# frame or gutters.
+# The pieces' colors, largest first, starting over when they run out.
+colors = ["blue", "brick", "ochre", "sage", "cream", "maroon"]
+# How many pieces are drawn. The last one stands for the rest of the sum.
+pieces = 9
+# The smallest piece worth drawing, in pixels from its right angle to its long
+# side. Favicons stop at it, so they draw fewer pieces.
+smallest = 4
 
 [lockup]
 # The horizontal logo: the mark, then the name in two lines to its right. Each
-# value is measured from the approved logo, in units of the mark's side,
+# value is measured from the first approved logo, in units of the mark's side,
 # from the mark's top-left corner. "left" is where a line's ink starts, "cap"
 # is its capital height and "baseline" is where it sits.
 first = { left = 1.164, cap = 0.456, baseline = 0.557 }
 second = { left = 1.188, cap = 0.2066, baseline = 0.852 }
 
 [palette]
-# Measured from the tiles and frame of the approved logo.
-# The frame, the gutters and the letters: the ink of the brand.
+# The letters: the ink of the brand.
 charcoal = "#131615"
-# The largest tile, and links in the email signature.
-blue = "#314D5B"
-brick = "#AA4C41"
-ochre = "#D7A05C"
-cream = "#F1E6D8"
+# The largest piece, and links in the email signature.
+blue = "#2E6F8E"
+brick = "#D9553B"
+ochre = "#EFAE4A"
+sage = "#8FBFB8"
+# The fifth piece, and the letters on dark backgrounds.
+cream = "#F8EBD7"
+maroon = "#8C2F2A"
+# Secondary text. Not in the mark.
 gray = "#8B8E8F"
 # The ground the logo is drawn on: the banner, the social preview, the avatar
 # and the Apple touch icon.
