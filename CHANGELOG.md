@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/JWall-Engineering/jwall-engineering-branding/compare/v0.4.0...v0.5.0) (2026-12-11)
+
+
+### Features
+
+* **assets:** redraw the brand as the v1 halving triangles identity ([#15](https://github.com/JWall-Engineering/jwall-engineering-branding/issues/15)) ([f1447f4](https://github.com/JWall-Engineering/jwall-engineering-branding/commit/f1447f4d2c22d355513345eb0537eb12b15ba31a))
+
 ## [0.4.0](https://github.com/JWall-Engineering/jwall-engineering-branding/compare/v0.3.0...v0.4.0) (2026-12-01)
 
 
