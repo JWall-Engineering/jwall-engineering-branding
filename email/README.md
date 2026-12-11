@@ -20,8 +20,8 @@ browser: one table with inline styles, Arial, no scripts, no stylesheets, no
 SVG and no embedded images. The text carries every detail, so a reader who
 blocks images loses only the mark. The colors are the brand's Charcoal and
 Blue on whatever the client's background is; clients that switch to dark mode
-recolor them, and the mark is drawn on its own Charcoal frame, so it holds up
-on either.
+recolor them, and the mark is solid color to its edges, so it holds up on
+either.
 
 ## The hosted icon
 

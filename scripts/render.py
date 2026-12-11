@@ -127,34 +127,75 @@ def rect(x: float, y: float, w: float, h: float, fill: str, radius: float = 0) -
     return f'<rect x="{num(x)}" y="{num(y)}" width="{num(w)}" height="{num(h)}"{rounded} fill="{fill}"/>'
 
 
-def mosaic(x: float, y: float, side: float, snap: bool = False) -> list[str]:
-    """The mark: a charcoal square, halved again and again into colored tiles.
+Point = tuple[float, float]
 
-    With `snap`, the frame and gutters are at least a pixel and every edge
-    falls on a whole pixel, so the mark stays crisp at favicon sizes.
+
+def polygon(points: list[Point], fill: str) -> str:
+    return f'<polygon points="{" ".join(f"{num(x)},{num(y)}" for x, y in points)}" fill="{fill}"/>'
+
+
+def beside(shape: list[Point], start: Point, end: Point, toward: Point, slack: float = 0) -> list[Point]:
+    """The part of a convex `shape` on the same side of the line `start`-`end` as `toward`.
+
+    With `slack`, the line first moves that far the other way, so more is kept.
     """
-    frame, gutter = MARK["frame"] * side, MARK["gutter"] * side
-    if snap:
-        frame, gutter = max(1, round(frame)), max(1, round(gutter))
-    parts = [rect(x, y, side, side, PALETTE["charcoal"])]
-    bx, by, bw, bh = x + frame, y + frame, side - 2 * frame, side - 2 * frame
-    tiles = MARK["tiles"]
-    for index, tile in enumerate(tiles):
-        fill = PALETTE[tile]
-        if index == len(tiles) - 1:
-            parts.append(rect(bx, by, bw, bh, fill))
-            break
-        if index % 2 == 0:
-            half = (bw - gutter) / 2
-            half = round(half) if snap else half
-            parts.append(rect(bx, by, half, bh, fill))
-            bx, bw = bx + half + gutter, bw - half - gutter
-        else:
-            half = (bh - gutter) / 2
-            half = round(half) if snap else half
-            parts.append(rect(bx, by, bw, half, fill))
-            by, bh = by + half + gutter, bh - half - gutter
-    return parts
+    length = math.dist(start, end)
+
+    def distance(point: Point) -> float:
+        across = (end[0] - start[0]) * (point[1] - start[1]) - (end[1] - start[1]) * (point[0] - start[0])
+        return across / length
+
+    sign = math.copysign(1, distance(toward))
+    kept = []
+    for here, after in zip(shape, shape[1:] + shape[:1]):
+        a, b = sign * distance(here) + slack, sign * distance(after) + slack
+        if a >= 0:
+            kept.append(here)
+        if a * b < 0:
+            t = a / (a - b)
+            kept.append((here[0] + t * (after[0] - here[0]), here[1] + t * (after[1] - here[1])))
+    return kept
+
+
+def piece_count(side: float) -> int:
+    """How many pieces a mark `side` pixels across draws: all of them, unless the last would be a speck.
+
+    Piece n measures side / sqrt(2) ** n from its right angle to its long
+    side. The last piece is what the cuts leave, as big as the one before it.
+    """
+    visible = math.floor(2 * math.log2(side / MARK["smallest"]) + 1e-9) + 1
+    return min(MARK["pieces"], visible)
+
+
+def triangles(x: float, y: float, side: float) -> list[str]:
+    """The mark: a square cut into right triangles of 1, 1/2, 1/4, 1/8 ... of half its area.
+
+    The pieces are painted smallest first, and each reaches a little way under
+    the larger ones around it. So every edge between two pieces is drawn once,
+    by the larger one, and nothing shows through along the diagonals.
+
+    Every corner falls on a sixteenth of the side, so a mark whose side is a
+    multiple of 16 sits on the pixel grid.
+    """
+    square = [(x, y), (x + side, y), (x + side, y + side), (x, y + side)]
+    under = max(1, side / 64)
+    # What is left to halve: a right triangle, as its right angle and the two
+    # ends of its long side. The first piece is the half of the square below
+    # the diagonal, and leaves this.
+    corner, near, far = (x + side, y), (x, y), (x + side, y + side)
+    pieces = [beside(square, near, far, (x, y + side))]
+    while len(pieces) < piece_count(side) - 1:
+        middle = ((near[0] + far[0]) / 2, (near[1] + far[1]) / 2)
+        piece = beside(square, corner, middle, near)
+        piece = beside(piece, near, corner, middle, under)
+        pieces.append(beside(piece, near, middle, corner, under))
+        corner, near, far = middle, far, corner
+    rest = beside(square, near, far, corner, under)
+    rest = beside(rest, corner, near, far, under)
+    pieces.append(beside(rest, corner, far, near, under))
+    colors = MARK["colors"]
+    filled = [polygon(piece, PALETTE[colors[index % len(colors)]]) for index, piece in enumerate(pieces)]
+    return filled[::-1]
 
 
 def lockup_width(side: float) -> float:
@@ -167,7 +208,7 @@ def lockup_width(side: float) -> float:
 
 def lockup(x: float, y: float, side: float, letters: str) -> list[str]:
     """The horizontal logo: the mark at (x, y), `side` across, and the name in `letters`."""
-    parts = mosaic(x, y, side)
+    parts = triangles(x, y, side)
     for line in ("first", "second"):
         spec = LOCKUP[line]
         size = size_for_cap(spec["cap"] * side)
@@ -190,12 +231,12 @@ def svg(width: float, height: float, parts: list[str], title: str = NAME["legal"
 
 def logo() -> str:
     """The mark alone, edge to edge: the standalone icon."""
-    return svg(1024, 1024, mosaic(0, 0, 1024))
+    return svg(1024, 1024, triangles(0, 0, 1024))
 
 
 def icon(size: int) -> str:
-    """The mark alone at `size` pixels, snapped to the pixel grid for small sizes."""
-    return svg(size, size, mosaic(0, 0, size, snap=True))
+    """The mark alone at `size` pixels, a multiple of 16 so its corners fall on whole pixels."""
+    return svg(size, size, triangles(0, 0, size))
 
 
 def horizontal(letters: str, side: float = 400) -> str:
@@ -215,19 +256,18 @@ def require_inside_circle(size: float, half: float, limit: float = 0.8) -> None:
         raise ValueError(f"the mark reaches {reach:.0%} of the avatar's radius, over {limit:.0%}")
 
 
-def avatar(size: int = 1024, share: float = 0.56) -> str:
+def avatar(size: int = 1024, share: float = 0.5625) -> str:
     """The mark centered on Paper, small enough to survive GitHub's circular crop."""
     side = size * share
     require_inside_circle(size, side / 2)
     at = (size - side) / 2
-    return svg(size, size, [rect(0, 0, size, size, PALETTE["paper"]), *mosaic(at, at, side)])
+    return svg(size, size, [rect(0, 0, size, size, PALETTE["paper"]), *triangles(at, at, side)])
 
 
-def touch_icon(size: int = 180, share: float = 0.7) -> str:
+def touch_icon(size: int = 180, side: int = 128) -> str:
     """The Apple touch icon: the mark on Paper, with room for iOS's rounded corners."""
-    side = round(size * share)
     at = (size - side) // 2
-    return svg(size, size, [rect(0, 0, size, size, PALETTE["paper"]), *mosaic(at, at, side, snap=True)])
+    return svg(size, size, [rect(0, 0, size, size, PALETTE["paper"]), *triangles(at, at, side)])
 
 
 def centered_line(text: str, cap: float, width: float, baseline: float, fill: str) -> str:
@@ -247,7 +287,7 @@ def banner(width: int = 1280, height: int = 320, side: float = 200) -> str:
     """
     parts = [
         rect(0, 0, width, height, PALETTE["paper"], radius=24),
-        *lockup((width - lockup_width(side)) / 2, 34, side, PALETTE["charcoal"]),
+        *lockup(round((width - lockup_width(side)) / 2), 34, side, PALETTE["charcoal"]),
         centered_line(NAME["copyright"], 17, width, height - 30, PALETTE["charcoal"]),
     ]
     return svg(width, height, parts)
@@ -260,7 +300,7 @@ def social_preview(width: int = 1280, height: int = 640, side: float = 250) -> s
     """
     parts = [
         rect(0, 0, width, height, PALETTE["paper"]),
-        *lockup((width - lockup_width(side)) / 2, (height - side) / 2 - 24, side, PALETTE["charcoal"]),
+        *lockup(round((width - lockup_width(side)) / 2), (height - side) / 2 - 24, side, PALETTE["charcoal"]),
         centered_line(NAME["site"], 22, width, height - 96, PALETTE["gray"]),
     ]
     return svg(width, height, parts)
@@ -272,7 +312,7 @@ def rasterize(document: str, opaque: bool = False) -> Image.Image:
 
 
 def favicon_ico() -> list[Image.Image]:
-    """The browser favicon: the snapped mark at 16, 32 and 48 pixels, in one file."""
+    """The browser favicon: the mark at 16, 32 and 48 pixels, in one file."""
     return [rasterize(icon(size)) for size in (48, 32, 16)]
 
 

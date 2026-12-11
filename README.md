@@ -6,7 +6,7 @@
 [![CI](https://github.com/JWall-Engineering/jwall-engineering-branding/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/JWall-Engineering/jwall-engineering-branding/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/JWall-Engineering/jwall-engineering-branding/blob/main/LICENSE)
 
-The JWall Engineering LLC brand in one place: the mosaic mark and the
+The JWall Engineering LLC brand in one place: the triangles mark and the
 horizontal logo, the avatar for the organization and its GitHub Apps, the
 banner every JWall Engineering README opens with, the social preview, the
 favicons for [jwall.engineering](https://jwall.engineering), the email
@@ -15,25 +15,27 @@ signatures, and the standard for README headers. It is part of
 site link to the files here instead of copying them, so a change to the brand
 reaches every one of them without a pull request.
 
-## Brand V0
+## Brand V1
 
-This is an interim identity, built to be easy to replace. Its one source is
-the approved logo, kept unchanged at
-[`source/jwall-engineering-logo-original.png`](source/jwall-engineering-logo-original.png).
-Everything in `assets/` is redrawn from it as data: the colors are sampled
-from its tiles, the type is the typeface it is set in, and the layout is
-measured from it.
+Everything in `assets/` is drawn from data: the mark's geometry, the colors,
+the type and the layout are all in [`source/brand.toml`](source/brand.toml).
+The type and the layout carry over from Brand V0, whose approved logo is kept
+unchanged at
+[`source/jwall-engineering-logo-original.png`](source/jwall-engineering-logo-original.png);
+the mark and the colors are new.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/logo/jwall-engineering-logo-horizontal-dark.svg">
   <img src="assets/logo/jwall-engineering-logo-horizontal.svg" alt="JWall Engineering LLC horizontal logo" width="480">
 </picture>
 
-**The mark** is a square halved again and again: a Charcoal frame, then a
-half in Blue, a quarter in Brick, an eighth in Ochre and two sixteenths in
-Cream and Gray, each cut turning a quarter turn from the last. It stands for
-the company wherever a square is wanted: avatars, favicons, app icons and the
-email signature.
+**The mark** is the sum 1 + 1/2 + 1/4 + 1/8 + … = 2, drawn as a square with an
+area of 2. A cut along its diagonal leaves 1 in Blue. The other half is halved
+again and again: 1/2 in Brick, 1/4 in Ochre, 1/8 in Sage, 1/16 in Cream, 1/32
+in Maroon, then the colors start over. Every piece is the same right triangle,
+turning in on itself. The colors run to the edge, with no frame or gutters. It
+stands for the company wherever a square is wanted: avatars, favicons, app
+icons and the email signature.
 
 <img src="assets/logo/jwall-engineering-logo.svg" alt="The JWall Engineering mark" width="96"> <img src="assets/favicon/jwall-engineering-favicon-32.png" alt="The mark at 32 pixels" width="32"> <img src="assets/favicon/jwall-engineering-favicon-16.png" alt="The mark at 16 pixels" width="16">
 
@@ -62,10 +64,10 @@ font installed.
 | Signature icon | [`assets/email/jwall-engineering-signature-icon.png`](assets/email/jwall-engineering-signature-icon.png) | 128 × 128, shown at 64 | The mark in the email signature; see [email/](email/README.md) |
 | Palette | [`assets/palette/jwall-engineering-palette.json`](assets/palette/jwall-engineering-palette.json) | | The colors below as JSON, for the site and any tool that needs them |
 
-The favicons up to 64 pixels are drawn on the pixel grid: the frame and
-gutters are at least one pixel and every edge falls on a whole pixel, so the
-mark stays crisp at 16 and 32. The Apple touch icon leaves a margin for the
-corners iOS rounds off.
+The favicons are drawn on the pixel grid: every corner of every triangle falls
+on a whole pixel, so the mark stays crisp at 16 and 32. The smallest ones draw
+fewer pieces, five at 16 pixels and seven at 32, because the rest would be
+specks. The Apple touch icon leaves a margin for the corners iOS rounds off.
 
 The avatar keeps the mark well inside the circle GitHub crops avatars to:
 `scripts/render.py` refuses to draw it if the mark's corners reach past 80%
@@ -124,33 +126,33 @@ registries, mirrors) shows the header the same way.
 
 ## Palette and type
 
-Every color is sampled from the approved logo.
-
 | Name | Hex | Use |
 |---|---|---|
-| Charcoal | `#131615` | The mark's frame and gutters, and the letters on light backgrounds |
-| Blue | `#314D5B` | The mark's largest tile; links and the company name in the email signature |
-| Brick | `#AA4C41` | The mark's second tile |
-| Ochre | `#D7A05C` | The mark's third tile |
-| Cream | `#F1E6D8` | The mark's fourth tile, and the letters on dark backgrounds |
-| Gray | `#8B8E8F` | The mark's last tile; secondary text such as the site under the social preview |
+| Charcoal | `#131615` | The letters on light backgrounds |
+| Blue | `#2E6F8E` | The mark's largest piece; links and the company name in the email signature |
+| Brick | `#D9553B` | The mark's second piece |
+| Ochre | `#EFAE4A` | The mark's third piece |
+| Sage | `#8FBFB8` | The mark's fourth piece |
+| Cream | `#F8EBD7` | The mark's fifth piece, and the letters on dark backgrounds |
+| Maroon | `#8C2F2A` | The mark's sixth piece |
+| Gray | `#8B8E8F` | Secondary text such as the site under the social preview; not in the mark |
 | Paper | `#FFFFFF` | The ground of the banner, the social preview, the avatar and the Apple touch icon |
 
 The brand is flat color: no gradients, shadows or effects. Charcoal on Paper
-is 18:1 and Blue on Paper 9:1, both fine for any text. Gray on Paper is only
+is 18:1 and Blue on Paper 5.5:1, both fine for any text. Gray on Paper is only
 3.3:1, so it is for large or secondary text, never for anything that must be
 read small.
 
 **Light and dark backgrounds.** On light backgrounds use the horizontal logo
-as is. On dark ones use the dark variant, whose letters are Cream (15:1 on
-GitHub's dark theme). The mark is the same in both: its Charcoal frame melts
-into a dark page, which leaves the tiles reading as the mosaic. The README
+as is. On dark ones use the dark variant, whose letters are Cream (16:1 on
+GitHub's dark theme). The mark is the same in both: none of the colors on its
+edge is close to white or black, so its square holds on either. The README
 banner is one opaque Paper card, so it reads on both of GitHub's themes
 without needing a variant: on the light theme it is the page, on the dark
 theme a white card.
 
 **Type** is [Montserrat](https://fonts.google.com/specimen/Montserrat), the
-typeface of the approved logo, in two settings measured from it:
+typeface of the first approved logo, in two settings measured from it:
 
 - **JWall**: weight 750, tracking −0.025 em.
 - **Engineering LLC**: weight 540, tracking −0.012 em, about Medium. The site
@@ -194,10 +196,10 @@ asset on GitHub's light and dark themes before opening the pull request.
 **Replacing the brand.** When a designer delivers the next identity, keep
 every published path and redraw what is at it:
 
-1. Put the new approved artwork in `source/`, replacing the original.
+1. Put any new approved artwork in `source/`.
 2. Change the palette, font and type settings in `source/brand.toml`, and the
    font in `fonts/`.
-3. If the new mark is not a halved square, replace `mosaic()` in
+3. If the new mark is not the halved triangles, replace `triangles()` in
    `scripts/render.py`; if the logo's layout changes, replace `lockup()` and
    the `[lockup]` values. Every asset is drawn through those two functions.
    Should the designer hand over finished files instead, have `render.py`
@@ -213,7 +215,7 @@ linked as soon as the change is on `main`.
 Everything here, the artwork included, is MIT licensed; see
 [LICENSE](LICENSE). The font keeps its own SIL Open Font License. The MIT
 license covers the copyright, not the name: the JWall Engineering name, the
-logo and the mosaic mark identify JWall Engineering LLC.
+logo and the triangles mark identify JWall Engineering LLC.
 
 Contribution rules are in [CONTRIBUTING.md](CONTRIBUTING.md); the rules for
 coding agents are in [AGENTS.md](AGENTS.md).

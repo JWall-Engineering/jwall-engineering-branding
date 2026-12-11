@@ -1,9 +1,11 @@
 {
   "charcoal": "#131615",
-  "blue": "#314D5B",
-  "brick": "#AA4C41",
-  "ochre": "#D7A05C",
-  "cream": "#F1E6D8",
+  "blue": "#2E6F8E",
+  "brick": "#D9553B",
+  "ochre": "#EFAE4A",
+  "sage": "#8FBFB8",
+  "cream": "#F8EBD7",
+  "maroon": "#8C2F2A",
   "gray": "#8B8E8F",
   "paper": "#FFFFFF"
 }

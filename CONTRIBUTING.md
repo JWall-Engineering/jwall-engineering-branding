@@ -1,6 +1,6 @@
 # Contributing
 
-`jwall-engineering-branding` holds the JWall Engineering brand: the mosaic
+`jwall-engineering-branding` holds the JWall Engineering brand: the triangles
 mark and the horizontal logo, the avatar, the README banner, the social
 preview, the favicons for [jwall.engineering](https://jwall.engineering), the
 email signatures, and the standard every JWall Engineering repository's README header follows.
@@ -35,8 +35,8 @@ Every file in `assets/` and `email/` is drawn by `scripts/render.py` from
 `source/brand.toml`, `source/signature.toml`, the signature templates in
 `source/email/` and the font in `fonts/`; never edit one by hand. After
 changing a source, run `uv run scripts/render.py` and commit what it writes.
-The approved logo every value is measured from,
-`source/jwall-engineering-logo-original.png`, is kept exactly as delivered.
+The first approved logo, which the type and the layout are measured from, is
+`source/jwall-engineering-logo-original.png`; it is kept exactly as delivered.
 
 The paths in `assets/` are **published**: every JWall Engineering README,
 the organization profile and the site link to them on `main`. Never move,

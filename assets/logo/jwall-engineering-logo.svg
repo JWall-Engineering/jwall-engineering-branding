@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="JWall Engineering LLC">
 <title>JWall Engineering LLC</title>
-<rect x="0" y="0" width="1024" height="1024" fill="#131615"/>
-<rect x="43.01" y="43.01" width="447.49" height="937.98" fill="#314D5B"/>
-<rect x="533.5" y="43.01" width="447.49" height="447.49" fill="#AA4C41"/>
-<rect x="533.5" y="533.5" width="202.24" height="447.49" fill="#D7A05C"/>
-<rect x="778.75" y="533.5" width="202.24" height="202.24" fill="#F1E6D8"/>
-<rect x="778.75" y="778.75" width="202.24" height="202.24" fill="#8B8E8F"/>
+<polygon points="729.37,368 934.63,368 832,470.63" fill="#EFAE4A"/>
+<polygon points="752,368 843.31,459.31 752,550.63" fill="#D9553B"/>
+<polygon points="752,217.37 918.63,384 752,384" fill="#2E6F8E"/>
+<polygon points="1024,489.37 1024,528 752,528 907.31,372.69" fill="#8C2F2A"/>
+<polygon points="768,233.37 768,528 473.37,528" fill="#F8EBD7"/>
+<polygon points="1001.37,0 1024,0 1024,512 756.69,244.69" fill="#8FBFB8"/>
+<polygon points="1024,512 1024,1024 1001.37,1024 489.37,512" fill="#EFAE4A"/>
+<polygon points="0,0 1024,0 500.69,523.31 0,22.63" fill="#D9553B"/>
+<polygon points="0,0 1024,1024 0,1024" fill="#2E6F8E"/>
 </svg>
